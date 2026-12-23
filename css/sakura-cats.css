@@ -1,0 +1,79 @@
+/* 《食有时》猫咪光标和回顶挂件。
+   素材来自 Sakura 主题的 moezx/cdn@3.1.9，项目内使用本地 PNG。
+   https://2heng.xin/theme-sakura/ */
+@media (hover: hover) and (pointer: fine) {
+  body, dialog {
+    cursor: url('../img/sakura-cursor.png') 0 0, auto;
+  }
+  a, button, summary {
+    cursor: url('../img/sakura-cursor-link.png') 0 0, pointer;
+  }
+  input[type="search"], input[type="text"], textarea {
+    cursor: text;
+  }
+}
+
+.sy-rope-cat { display: none; }
+
+/* 食有时正文区宽 1040px，只在右侧留白放得下小猫时显示。 */
+@media screen and (min-width: 861px) and (min-height: 360px) and (hover: hover) and (pointer: fine) {
+  .sy-rope-cat {
+    display: block;
+    position: fixed;
+    z-index: 9;
+    right: clamp(2px, calc((100vw - 1160px) / 6), 25px);
+    bottom: clamp(24px, 8vh, 70px);
+    width: clamp(21px, calc((100vw - 1080px) / 2), 70px);
+    aspect-ratio: 70 / 110;
+    padding: 0;
+    border: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(calc(-100vh - 4px));
+    transition: transform .5s ease-in-out, visibility 0s linear .5s;
+  }
+  .sy-rope-cat[data-lowered] {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+  .sy-rope-cat:focus-visible {
+    outline: 2px solid #a13e2b;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .sy-rope-cat-art {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: url('../img/sakura-rope-cat.png') center bottom / 100% auto no-repeat;
+    pointer-events: none;
+  }
+  .sy-rope-cat-art::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: calc(100vh + 8px);
+    background: url('../img/sakura-rope-tile.png') center bottom / 100% auto repeat-y;
+    pointer-events: none;
+  }
+  .sy-rope-cat[data-lowered] .sy-rope-cat-art {
+    animation: sy-cat-bob 2.8s ease-in-out infinite alternate;
+  }
+  .sy-rope-cat:hover .sy-rope-cat-art,
+  .sy-rope-cat:focus-visible .sy-rope-cat-art {
+    animation-play-state: paused;
+  }
+}
+@keyframes sy-cat-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sy-rope-cat { transition: none; }
+  .sy-rope-cat[data-lowered] .sy-rope-cat-art { animation: none; }
+}
